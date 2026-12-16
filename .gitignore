@@ -21,3 +21,12 @@ __pycache__/
 
 .venv/
 environment_version_audit.csv
+
+# Additional local and generated files
+.Ruserdata
+Rplots.pdf
+renv/cache/
+renv/python/
+.DS_Store
+Thumbs.db
+numpy_environment.txt

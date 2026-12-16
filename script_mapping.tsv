@@ -20,3 +20,4 @@ Submission filename	Original archive filename
 18_feedback_analysis.R	Feedback F1-F5 (corrected quality labels; full-precision OOF export)
 19_KI_random_contrasts.R	Paired random-control KI contrasts
 lot_bootstrap_numpy.py	NumPy lot resampling helper
+20_B6_AP_figure.R	New visualization-only script for Figure 2 (script 13 AP_95CI.csv)

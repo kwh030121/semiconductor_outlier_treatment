@@ -18,7 +18,7 @@ write.csv(data.frame(package=packages,version=vapply(packages,function(p) as.cha
 # Explicitly run every analysis, regardless of a previous interactive selection.
 Sys.setenv(QC_FEEDBACK = "1,2,3,4,5")
 steps <- sort(list.files(file.path(QC_ROOT, "scripts"), pattern = "^[0-9][0-9]_.*[.]R$", full.names = TRUE))
-stopifnot(length(steps) == 20L)
+stopifnot(length(steps) == 21L)
 python <- Sys.getenv("QC_PYTHON", "python")
 stopifnot(nzchar(Sys.which(python)))
 if (system2(python, c("-c", shQuote("import numpy"))) != 0L) stop("NumPy is required.")

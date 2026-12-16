@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite it using the following metadata."
+type: software
+
+title: "Replication Code for: Effects of Outlier Treatment Rules on Defect Information Loss and Feature Selection Stability in Semiconductor Manufacturing"
+
+authors:
+  - family-names: "Kim"
+    given-names: "Woohyuk"
+
+  - family-names: "Kim"
+    given-names: "Kangjin"
+    orcid: "https://orcid.org/0000-0002-3966-3309"
+
+version: "1.0.0"
+
+license: MIT
+
+repository-code: "https://github.com/kwh030121/semiconductor_outlier_treatment"
+
+abstract: >
+  Replication code for evaluating the effects of
+  outlier treatment rules on defect information loss,
+  feature selection stability, and predictive utility
+  in semiconductor manufacturing. The package includes
+  R and Python scripts, sensitivity analyses,
+  statistical inference, multi-criteria Pareto analysis,
+  and reproducibility validation procedures.
+
+keywords:
+  - Semiconductor manufacturing
+  - Outlier treatment
+  - Defect information loss
+  - Feature selection stability
+  - Quality control
+  - Predictive utility
+  - Reproducibility

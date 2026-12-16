@@ -1,12 +1,12 @@
 # Semiconductor outlier treatment: replication package
 
-**Status:** pre-release submission candidate; end-to-end reproduction and release approval pending.
+**Status:** submission candidate; scripts 00–19 executed end-to-end in a clean restored environment. Final release approval and validation of the added Figure 2 plotting step are pending.
 
 Companion code for *Effects of Outlier Treatment Rules on Defect Information Loss and Feature Selection Stability in Semiconductor Manufacturing* (revised manuscript, 15 December 2026).
 
 ## Data
 
-Raw data are not redistributed. Obtain AlCu V2 from https://doi.org/10.5281/zenodo.23442538 and SECOM from https://doi.org/10.24432/C54305. Place the unchanged source files at:
+Raw data are not redistributed. Obtain AlCu V2 from https://doi.org/10.5281/zenodo.23442538 and SECOM from https://doi.org/10.24432/C54305. Create the following directories locally and place the unchanged source files at:
 
 ```
 Input_data/raw_data/apc_spc_AlCu_inputs_outputs.csv
@@ -16,7 +16,7 @@ Input_data/raw_data/secom/secom_labels.data
 
 ## Environment
 
-Recorded from the supplementary-analysis environment: R 4.4.3 (Windows 11 x64), dplyr 1.2.1, isotree 0.6.1-5, glmnet 4.1-10, ranger 0.18.0, xgboost 3.2.1.1, Matrix 1.7-2 and Rcpp 1.0.14. The supplied `renv.lock` records 33 packages, including renv 1.3.1. Python 3.13.7 and NumPy 2.4.0 are recorded in `.python-version` and `requirements.txt`. Use R 4.4.3 and Python 3.13.7; these files do not install the interpreters. The recorded versions have been checked, but independent restoration and end-to-end reproduction are pending. `install_packages.R` is a convenience fallback, not the pinned reproduction workflow.
+Recorded from the supplementary-analysis environment: R 4.4.3 (Windows 11 x64), dplyr 1.2.1, isotree 0.6.1-5, glmnet 4.1-10, ranger 0.18.0, xgboost 3.2.1.1, Matrix 1.7-2 and Rcpp 1.0.14. The supplied `renv.lock` records 33 packages, including renv 1.3.1. Python 3.13.7 and NumPy 2.4.0 are recorded in `.python-version` and `requirements.txt`. Use R 4.4.3 and Python 3.13.7; these files do not install the interpreters. The pinned R environment was restored and all 33 recorded R package versions matched the environment audit. Scripts 00–19 completed the clean-environment run, retaining documented convergence warnings and C-rate REVIEW flags. `install_packages.R` is a convenience fallback, not the pinned reproduction workflow.
 
 ## Full reproduction
 
@@ -46,7 +46,7 @@ source("run_all.R", encoding = "UTF-8")
 
 On Unix-like systems use `.venv/bin/python` instead. If restoration fails, resolve the exact-version installation problem rather than accepting newer packages. Do not run `install_packages.R` or overwrite the lockfile as a workaround.
 
-The runner executes scripts 00–19 in one R session, as early stages share functions and objects. Existing result folders are rejected. Inspect all statuses and audits; C-rate REVIEW flags require comparison with reported valid-replicate counts.
+The runner executes scripts 00–20 in one R session, as early stages share functions and objects. Existing result folders are rejected. Inspect all statuses and audits; C-rate REVIEW flags require comparison with reported valid-replicate counts.
 
 | Scripts | Scope |
 |---|---|
@@ -56,6 +56,7 @@ The runner executes scripts 00–19 in one R session, as early stages share func
 | 16–17 | Matched holdout comparison, Pareto synthesis and Figure 3 |
 | 18 | Natural deletion, grouped permutation, conditional KI intervals, OOF and inspection metrics, exploratory defect mechanism |
 | 19 | Paired KI contrasts against size-matched random deletion (60 comparisons) |
+| 20 | Figure 2: holdout AP estimates and percentile bootstrap intervals from existing script 13 outputs (no model refitting) |
 
 Use convergence-repaired outputs in preference to preliminary B estimates. Script 18 stores full-precision OOF scores in RDS as well as CSV. Script 19 subtracts the paired delta-versus-M0 bootstrap vectors, then takes percentile limits; it checks the newly calculated values against the separately stored manuscript reference CSV. The reference is never used to calculate the statistics.
 
@@ -68,10 +69,19 @@ QC_ROOT <- normalizePath(getwd())
 source('scripts/19_KI_random_contrasts.R', encoding='UTF-8')
 ```
 
+To generate Figure 2 alone from an existing successful analysis run:
+
+```r
+QC_ROOT <- normalizePath(getwd())
+source("scripts/20_B6_AP_figure.R", encoding = "UTF-8")
+```
+
+The script requires exactly one `AP_95CI.csv` under `Results_B_feedback/AP_inference/`, unless `QC_AP_CI_FILE` explicitly identifies the intended CSV. It writes Figure2.png and Figure2.pdf beside that CSV. The dashed reference is holdout defect prevalence.
+
 ## Interpretation and verification
 
-C-8-C and D-9 were reconstructed from analysis reports, and the authors reported all five manuscript comparison files passing. F1–F5 completed on the original machine; 42 OOF AP comparisons passed. KI intervals are conditional on the existing valid replicate sets and are not multiplicity-adjusted. OOF scores are conditional on tuning. Group permutation assumes exchangeability among equal-sized groups. Mechanism results are descriptive. The author reported that script 19 passed all reference comparisons on the existing F3 outputs. The revised package has not been executed end-to-end in a clean environment; dependency restoration and the newly added OOF RDS export still require verification. Figures generated by the scripts are analytical outputs; final manuscript typesetting and the decision-flow illustration are not regenerated automatically.
+C-8-C and D-9 were reconstructed from analysis reports, and the authors reported all five manuscript comparison files passing. F1–F5 completed on the original machine; 42 OOF AP comparisons passed. KI intervals are conditional on the existing valid replicate sets and are not multiplicity-adjusted. OOF scores are conditional on tuning. Group permutation assumes exchangeability among equal-sized groups. Mechanism results are descriptive. The author reported that script 19 passed all reference comparisons on the existing F3 outputs. The clean-environment execution of scripts 00–19 completed, and the supplied manuscript reference comparisons passed, including 42 OOF AP and 60 random-control KI comparisons. AlCu C-rate retained REVIEW (56 final fit failures; common valid counts 161/200 for Lasso and 193/200 for Elastic Net); this is a documented limitation, not an indication that every planned fit succeeded. These checks do not constitute a cell-by-cell audit of the entire manuscript. Script 20 is an added visualization-only step and must be checked separately; the updated runner has not yet been rerun end-to-end. Figure 1 is produced by script 11, Figure 2 by script 20, and Figure 3 by script 17. Figure 4 is a conceptual decision framework, not an empirical plot; its manuscript image may be supplied separately subject to approval. Final manuscript typesetting is not regenerated automatically.
 
 ## Release and citation
 
-Do not publicly release until coauthors approve the repository visibility, code license, author metadata and final checks. No license or DOI has been assigned. Cite the datasets separately. The `validation/` directory holds manuscript comparison values only, not raw or intermediate research data.
+Do not publicly release until coauthors approve the repository visibility, code license, author metadata and final checks. Consult the LICENSE file in the release repository for code licensing; dataset licenses are separate. A software DOI has not yet been assigned. Cite the datasets separately. The `validation/` directory holds manuscript comparison values only, not raw or intermediate research data.
