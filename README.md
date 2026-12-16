@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25265524.svg)](https://doi.org/10.5281/zenodo.25265524)
+
 # Semiconductor outlier treatment: replication package
 
 **Status:** submission candidate; scripts 00–19 executed end-to-end in a clean restored environment. Final release approval and validation of the added Figure 2 plotting step are pending.

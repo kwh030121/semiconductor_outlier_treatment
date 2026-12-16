@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+
 message: "If you use this replication package, please cite it using the following metadata."
 type: software
 
@@ -13,7 +14,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-3966-3309"
 
 version: "1.0.0"
-
+doi: "10.5281/zenodo.25265524"
+date-released: "2026-12-16"
 license: MIT
 
 repository-code: "https://github.com/kwh030121/semiconductor_outlier_treatment"
